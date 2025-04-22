@@ -17,10 +17,10 @@
             </label>
             <nav class="header__nav">
                 <ul class="header__nav-list">
-                    <li class="header__nav-item"><a href="#">About</a></li>
-                    <li class="header__nav-item"><a href="#">Skill-Set</a></li>
-                    <li class="header__nav-item"><a href="#">Portfolio</a></li>
-                    <li class="header__nav-item"><a href="#">Contact</a></li>
+                    <li class="header__nav-item"><a href="#sobre__mi">Acerca de Mí</a></li>
+                    <li class="header__nav-item"><a href="#skill-set">Skill-Set</a></li>
+                    <li class="header__nav-item"><a href="#portafolio">Portafolio</a></li>
+                    <li class="header__nav-item"><a href="#contacto">Contacto</a></li>
                     
                 </ul>
             </nav>
@@ -29,13 +29,13 @@
             <div class="home__presentation-img">
                 <img src="images/DSC04660EDIT.png" alt="">
             </div>
-            <h1>Nestor Abisai Salazar Escalona.</h1>
+            <h1 class="main__nombre"></h1>
             <h4>Desarrollador Web Fullstack.</h4>
         </div>
     </section>
     <main>
-        <div class="main__content">
-            <div class="main__image"> <img src="images/photo_2025-01-09_14-42-34.jpg"></div>
+        <div class="main__content" id="sobre__mi">
+            <div class="main__image"> <img src="images/photo_2025-04-21_20-13-56.jpg"></div>
             <article class="main__description">
                 <h2>Acerca de mí<span class="point__green">.</span></h2>
                 <p>
@@ -44,7 +44,7 @@
                 </p> 
 
             </article>
-            <aside class="main__skill">
+            <aside class="main__skill" id="skill-set">
                 <h3>Skill-Set<span class="point__green">.</span></h3>
                 <div class="skill__set-grid">
                     <div class="skill__set-cell">
@@ -132,7 +132,7 @@
         
     </main>
 
-    <section class="portfolio__mobile">
+    <section class="portfolio__mobile" id="portafolio">
         <h3>PORTFOLIO<span class="point__green">.</span></h3>
         <div class="portfolio__mobile-grid">
             <div class="grid__mobile-item">PROJECT #</div>
@@ -142,16 +142,16 @@
             <div class="grid__mobile-item">PROJECT #</div>
         </div>
     </section>
-    <div class="portfolio__pc">
+    <div class="portfolio__pc" id="portafolio">
         <div class="content__pc">
             <h3>PORTFOLIO<span class="point__green">.</span></h3>
-        <div class="portfolio__mobile-grid">
-            <div class="grid__mobile-item">PROJECT #</div>
-            <div class="grid__mobile-item">PROJECT #</div>
-            <div class="grid__mobile-item">PROJECT #</div>
-            <div class="grid__mobile-item">PROJECT #</div>
-            <div class="grid__mobile-item">PROJECT #</div>
-        </div>
+            <div class="portfolio__mobile-grid">
+                <div class="grid__mobile-item">PROJECT #</div>
+                <div class="grid__mobile-item">PROJECT #</div>
+                <div class="grid__mobile-item">PROJECT #</div>
+                <div class="grid__mobile-item">PROJECT #</div>
+                <div class="grid__mobile-item">PROJECT #</div>
+            </div>
         </div>
         <label for="">
             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 30 30">
@@ -162,7 +162,7 @@
     </div>
     
 
-    <section class="contact">
+    <section class="contact" id="contacto">
         <div class="form">
         <h2 class="form__title">CONTACTO<span class="point__green">.</span></h2>
         <form action="" class="form__form">
@@ -206,7 +206,7 @@
             <div class="social">
                 <h4>SOCIAL</h4>
                     <ul class="ul__social">
-                        <li class="li__social"><a href="" class="link__ul"><img src="images/github.png" alt="GitHub" class="img__logo small"></a></li>
+                        <li class="li__social"><a href="https://github.com/naseDevCloud" target="_blank" class="link__ul"><img src="images/github.png" alt="GitHub" class="img__logo small"></a></li>
                         <li class="li__social"><a href="" class="link__ul"><img src="images/xLogoSelect.png" alt="Twitter" class="img__logo small" ></a></li>
                         <li class="li__social"><a href="" class="link__ul"><img src="images/linkenIdLogoSelect.png" alt="LinkdId" class="img__logo small"></a></li>
                         <li class="li__social"><a href="" class="link__ul"><img src="images/igLogoSelect.png" alt="Instagram" class="img__logo small"></a></li>
@@ -219,6 +219,6 @@
     </footer>
     
     
-    <script src="js/js-portfoli.js"></script>
+    <script src="js/js-portfolio.js"></script>
 </body>
 </html>

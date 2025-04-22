@@ -1,3 +1,7 @@
+html{
+    scroll-behavior: smooth;
+}
+
 *{
     margin: 0;
     padding: 0;
@@ -10,6 +14,20 @@ body{
     justify-content: center;
     container-name:body;
     container-type: inline-size;
+    
+}
+
+body::-webkit-scrollbar{
+    
+    width: 6px;
+}
+body::-webkit-scrollbar-thumb{
+    background-color: #5e8f7d;
+    border-radius: 5px;
+    
+}
+body::-webkit-scrollbar-track{
+    background-color: transparent;
 }
 
 /*SECTION HOME PAGE*/
@@ -22,8 +40,7 @@ body{
     height: 100vh;
     overflow: hidden;
     position: relative;
-    container-name:home;
-    container-type: inline-size;
+   
 
 }
 
@@ -66,19 +83,26 @@ body{
     width: 100%;
 }
 .header__nav{
-    display: none;
+  
+    opacity: 1;
     background-color: #95a7a1ea;
     position: absolute;
-    height: 68vh;
-    width: 70vw;
+    height: 0;
+    width: 0;
+    overflow: hidden;
     border-radius: 0 0 0 20px;
     right: 0;
     top:0;
     z-index: 2;
+    transition: all 0.3s ease-out;
 }
 
 .open__menu:checked ~ .header__nav{
+    opacity: 1;
     display: flex;
+    width: 70vw;
+    height: 68vh;
+    
 }
 .header__nav-list{
     display: flex;
@@ -87,9 +111,15 @@ body{
     margin: auto;
     justify-content: space-evenly;
     text-decoration: none;
+
+  
 }
 .header__nav-item{
     list-style: none;
+    transition: transform 0.6s ease-out;
+}
+.header__nav-item:hover{
+    transform: scale(1.30);
 }
 .header__nav-item a{
     font-size: 1.5rem;
@@ -108,6 +138,7 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    animation: aparecer 2.6s -.1s both;
 }
 .home__presentation-img{
     box-shadow: 0px 0px 5px 2px rgba(0, 0, 0, 0.562) ;
@@ -130,8 +161,11 @@ body{
 .home__presentation h4{
     color: #e7e7e7;
 }
+
+
+
 /*QUERIES HOME PAGE*/
-@container home (min-width:56.25rem){
+@media screen and (min-width:56.25rem){
     .home__header{
         padding: 0px;
     }
@@ -159,12 +193,14 @@ body{
         
     }
     .header__nav-item{
-        
+        opacity: 1;
         width: 100%;
         height: 100%;
         text-align: center;
         height: 100%;
-        transition: background-color 0.8s ease-in-out;
+        transform: none !important;
+        transition: background-color 0.8s ease-in-out,
+                    transform 0.5s ease-in-out;
     }
     .header__nav-item:hover{
         background-color: #95a7a1ec;
@@ -189,7 +225,7 @@ body{
         height: 360px;
         
     }
-    .home__presentation h1{
+    .animation__h1 h1{
         font-size: 2.0rem;
     }
     .home__presentation h4{
@@ -209,14 +245,38 @@ main{
     padding-bottom: 4rem;
     display: grid;
     justify-content: center;
-    gap: 3.5rem;
+    gap: 3.5rem;  
+    position: relative;
 }
 .main__image{
     display: none;
+    animation: aparecer both;
+    animation-timeline: view();
+    animation-range: cover -5%  contain 70% ;
+    
+    
+}
+
+
+.main__nombre{
+    padding-right: 3.8px;
+    position: relative;
+}
+.main__nombre::before{
+    content:'';
+    height: 90%;
+    width: 2.5px;
+    background-color: #fff;
+    border-radius: 4px;
+    position: absolute;
+    right: 0;
+    animation: titilar .7s infinite alternate;
+
+    
 }
 
 .main__description{
-    background-color: #27272775;
+    background-color: #272727c7;
     color: #ffff;
     padding: 1rem;
     border-radius: 1px;
@@ -224,6 +284,9 @@ main{
                 12px 12px 7px #080808c5;
     width: 100%;
     max-width: 680px;
+    animation: aparecer both;
+    animation-timeline: view();
+    animation-range-start: cover -12%;
     
 }
 
@@ -241,10 +304,11 @@ main{
 .sangria__texto{
     font-size: 2rem ;
     margin-left: 3rem;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 .main__skill{
-    background-color: #27272744;
+    background-color: #272727c7;
     color: #ffff;
     padding: 1rem;
     border-radius: 1px;
@@ -252,7 +316,9 @@ main{
                 12px 12px 7px #080808c5;
     width: 100%;
     max-width: 680px;
-    
+    animation: aparecer both;
+    animation-timeline: view();
+    animation-range-start: cover -10%;
 }
 .main__skill h3{
     text-align: center;
@@ -395,6 +461,8 @@ main{
         background-color:#272727a9; 
         justify-self: center;
         padding: 0 2rem 2.5rem 2rem;
+        animation: aparecer both;
+        animation-timeline: view();
         
     }
     .main__description h2{
@@ -446,6 +514,7 @@ main{
     flex-direction: column;
     container-type: inline-size;
     container-name: portfolio;
+    
 }
 /*QUE NO SE VEA EL PORTFOLIO PC*/
 
@@ -457,7 +526,6 @@ main{
     
     width: 80%;
     height: 80%;
-    
     
     justify-content: space-between;
     
@@ -471,9 +539,18 @@ main{
     text-align: center;
     margin-bottom: 1.3em;
     font-size: 2.5rem;
+    animation: aparecer both;
+    animation-timeline: view();
+    animation-range-start: cover -20%;
 }
 .grid__mobile-item{
     background-color: #62a58c;
+    transition: transform 0.5s ease,
+                box-shadow 0.2s linear;
+
+    animation: aparecer both;
+    animation-timeline: view();
+    animation-range: cover 5% cover 30%;
 }
 .grid__mobile-item:first-child{
     border-radius: 45px 0px 0px  0px ;
@@ -497,6 +574,12 @@ main{
     border-radius: 0px 0px 45px  0px ;
 }
 
+.grid__mobile-item:hover{
+    transform: scale(1.05); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.589);
+    z-index: 50;
+}   
+
 /*QUERIES PORTFOLIO*/
 
 @container body (min-width:56.25rem){
@@ -515,6 +598,8 @@ main{
         box-shadow: 10px 0 25px 15px rgba(0, 0, 0, 0.411);
         border-radius: 10px 0 0 10px;
         transition: box-shadow .8s ease-in;
+
+        animation: aparecer 2.6s -.1s both;
     }
 
     .portfolio__pc:hover{
@@ -549,19 +634,34 @@ main{
         display: flex;
         flex-direction: column;
         align-items: center;
+        animation: abrir .8s linear both ;
+    
     }
     .content__pc{
-        display: none;
+        display:none;
         background-color: #0009;
-        box-shadow: 10px 0 25px 15px #7d9c929a;
+       
+        overflow: hidden;
+        height: 0;
+        width: 0;
+        
         position: fixed;
         right: 4.6rem;
-        height: 80vh;
-        width: 83.6%;
         padding: 3rem;
         border-radius: 35px 0 35px 35px;
-        transition: display 4s ease-in;
+        /*animation: cerrar .8s linear both ;*/
+        
+       
     }
+    
+    .portfolio__mobile-grid{
+        width: 98%;
+        height: 85%;
+        
+    }
+    
+
+
     .content__pc h3{
         color: #ffff;
         text-align: center;
@@ -570,6 +670,10 @@ main{
     }
 
 }
+
+
+
+
 /*ENDS PORTFOLIO*/
 
 
@@ -578,7 +682,7 @@ main{
     background-color: #507064;
     container-name:contacto ;
     container-type: inline-size;
-    height: 80vh;
+    height: 90vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -593,7 +697,9 @@ main{
     align-items: center;
     padding: 30px 0;
 
-    
+    animation: aparecer both;
+    animation-timeline: view();
+    animation-range: cover 10% cover 70%;
 }
 .form__title{
     font-size: 2.5rem;
@@ -628,21 +734,23 @@ main{
 }
 
 .form__input-container textarea{
-    min-height: 60px;
-    max-height: 120px;
-    resize: vertical;
+    height: 60px;
+    
+    resize: none;
     font-family: inherit;
 }
 /*QUERIES CONTACT*/
 @container contacto (min-width:65.25rem){
+
     .form{
-        height: 80vh;
+        height: 90%;
     }
     .form__form{
     
         background:#62a58c ;
         padding: 2rem;
         border-radius:25px 0px 25px  0px ;
+        box-shadow: 6px 0 50px 8px rgba(39, 49, 39, 0.856);
         
     }
     .form__input-container input, textarea{
@@ -671,7 +779,7 @@ main{
 /*SECTION FOOTER*/
 footer{
     background-color: #507064;
-    height: 20vh;
+    height: 10vh;
     position: relative;
     container-name: footer;
     container-type: inline-size;
@@ -770,3 +878,80 @@ footer{
     
 
 /*ENDS FOOTER*/
+
+/*ANIMACIONES*/
+@keyframes titilar{
+    from{opacity: 0;}
+    
+    to{opacity: 1;}
+    
+}
+
+
+@keyframes abrir{
+    0%{
+        width: 21%;
+        height: 0vh;
+    }
+    
+    35%{
+        width: 42%;
+        height: 10vh;
+    }
+
+    65%{
+        width: 62%;
+        height: 15vh;
+    }
+
+    70%{
+        width: 73.6%;
+        height: 20vh;
+
+    }
+    75%{
+        height: 30vh;
+    }
+
+    80%{
+        width: 78.6%;
+        height: 50vh;
+    }
+    90%{
+        width: 83.6%;
+        height: 70vh;
+    }
+
+    100%{
+        width: 83.6%;
+        height: 80vh;
+    }
+}
+@keyframes cerrar{
+    0%{ 
+ 
+        width: 83.6%;
+        height: 80vh;
+    }
+    
+    50%{
+        opacity: 0.5;
+        width: 41.8%;
+        height: 35vh;
+    }
+
+
+    100%{
+        opacity: 0;
+        width: 0%;
+        height: 0%;
+    }
+}
+@keyframes aparecer{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
