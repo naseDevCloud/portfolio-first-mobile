@@ -17,15 +17,21 @@
             </label>
             <nav class="header__nav">
                 <ul class="header__nav-list">
-                    <li class="header__nav-item"><a href="#sobre__mi">Acerca de Mí</a></li>
-                    <li class="header__nav-item"><a href="#skill-set">Skill-Set</a></li>
-                    <li class="header__nav-item"><a href="#portafolio">Portafolio</a></li>
-                    <li class="header__nav-item"><a href="#contacto">Contacto</a></li>
+                    <li class="header__nav-item"><a class="link" href="#sobre__mi">Acerca de Mí</a></li>
+                    <li class="header__nav-item"><a class="link" href="#skill-set">Skill-Set</a></li>
+                    <li class="header__nav-item"><a class="link" href="#portafolio"><label for="open__portfolio">Portafolio</label></a></li>
+                    <li class="header__nav-item"><a class="link" href="#contacto">Contacto</a></li>
                     
                 </ul>
             </nav>
         </header>
+        
+            
+        
         <div class="home__presentation">
+            <dialog class="image__zoom">
+                <img src="images/DSC04660EDIT.png" alt="">
+            </dialog>
             <div class="home__presentation-img">
                 <img src="images/DSC04660EDIT.png" alt="">
             </div>
@@ -35,6 +41,7 @@
     </section>
     <main>
         <div class="main__content" id="sobre__mi">
+            
             <div class="main__image"> <img src="images/photo_2025-04-21_20-13-56.jpg"></div>
             <article class="main__description">
                 <h2>Acerca de mí<span class="point__green">.</span></h2>
@@ -143,7 +150,9 @@
         </div>
     </section>
     <div class="portfolio__pc" id="portafolio">
+        <input type="checkbox" class="open__portfolio" id="open__portfolio">
         <div class="content__pc">
+            <div class="cerrar__content-pc" >X</div>
             <h3>PORTFOLIO<span class="point__green">.</span></h3>
             <div class="portfolio__mobile-grid">
                 <div class="grid__mobile-item">PROJECT #</div>
@@ -153,7 +162,7 @@
                 <div class="grid__mobile-item">PROJECT #</div>
             </div>
         </div>
-        <label for="">
+        <label for="open__portfolio">
             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 30 30">
                 <path d="M 4 3 C 2.895 3 2 3.895 2 5 L 2 8 L 13 8 L 28 8 L 28 7 C 28 5.895 27.105 5 26 5 L 11.199219 5 L 10.582031 3.9707031 C 10.221031 3.3687031 9.5701875 3 8.8671875 3 L 4 3 z M 3 10 C 2.448 10 2 10.448 2 11 L 2 23 C 2 24.105 2.895 25 4 25 L 26 25 C 27.105 25 28 24.105 28 23 L 28 11 C 28 10.448 27.552 10 27 10 L 3 10 z"></path>
             </svg>
@@ -167,29 +176,28 @@
         <h2 class="form__title">CONTACTO<span class="point__green">.</span></h2>
         <form action="" class="form__form">
             <div class="form__input-container">
-                <label >
-                    Nombre
-                </label>
-                <input type="text" placeholder="Emilio">
                 
-                
-            </div>
-            <div class="form__input-container">
-                <label >Email</label>
-                <input type="text" placeholder="youremail@email.com">
-                
-                
-            </div>
-            <div class="form__input-container">
-                <label >Mensaje</label>
-                <textarea placeholder="Mensaje"></textarea>
+                <input type="text" id="nombre" placeholder=" ">
+                <label for="nombre">Nombre</label>
                 
                 
             </div>
             <div class="form__input-container">
                 
-                    <input type="submit" placeholder="Enviar">
+                <input type="text" id="correo" placeholder=" ">
+                <label for="correo">Email</label>
                 
+                
+            </div>
+            <div class="form__input-container">
+                
+                <textarea id="mensaje" placeholder=" "></textarea>
+                <label class="label__textarea"  for="mensaje">Mensaje</label>
+                
+                
+            </div>
+            <div class="form__input-container">
+                <input type="submit" placeholder="Enviar">
             </div>
         </form>
         </div>
