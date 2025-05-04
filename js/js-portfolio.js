@@ -56,11 +56,16 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
     /*Visual de portafolio PC (CARPETA EMERGENTE)*/
     const checkboxPortf = document.querySelector('.open__portfolio'),
-          
+          abrirPortf = document.querySelector('.event__portfolio')
           cierrePortf = document.querySelector('.cerrar__content-pc');
 
 
-   
+
+    
+    abrirPortf.addEventListener('click', ()=>{
+        checkboxPortf.click();
+    })
+
     cierrePortf.addEventListener('click',()=>{
         
         checkboxPortf.checked=false;

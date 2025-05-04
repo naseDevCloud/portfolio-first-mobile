@@ -5,6 +5,15 @@ try {
     $db = new PDO("sqlite:$db_path");
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
+    $db->exec("
+        CREATE TABLE IF NOT EXISTS contactos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nombre TEXT NOT NULL,
+            email TEXT NOT NULL,
+            mensaje TEXT NOT NULL
+        )
+    ");
+
 
     $nombre = trim($_POST['nombre'] ?? '');
     $email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
@@ -22,6 +31,7 @@ try {
     
     if ($stmt->execute()) {
         header('Location: http://localhost/git/portfolio-first-mobile/main.html');
+        $stmt->pepare()->finalize();
     } else {
         throw new Exception("Error al ejecutar la consulta.");
     }
