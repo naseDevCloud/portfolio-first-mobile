@@ -214,30 +214,30 @@
     <section class="contact" id="contacto">
         <div class="form">
         <h2 class="form__title">CONTACTO<span class="point__green">.</span></h2>
-        <form action="" class="form__form">
+        <form action="php/procesar.php" method="post" class="form__form">
             <div class="form__input-container">
                 
-                <input type="text" id="nombre" placeholder=" ">
+                <input type="text" name="nombre" id="nombre" placeholder=" " required>
                 <label for="nombre">Nombre</label>
                 
                 
             </div>
             <div class="form__input-container">
                 
-                <input type="text" id="correo" placeholder=" ">
+                <input type="email" name="email" id="correo" placeholder=" " required>
                 <label for="correo">Email</label>
                 
                 
             </div>
             <div class="form__input-container">
                 
-                <textarea id="mensaje" placeholder=" "></textarea>
+                <textarea id="mensaje" name="mensaje" placeholder=" " required></textarea>
                 <label class="label__textarea"  for="mensaje">Mensaje</label>
                 
                 
             </div>
             <div class="form__input-container">
-                <input type="submit" placeholder="Enviar">
+                <button type="submit" placeholder="Enviar" class="boton">Enviar</button>
             </div>
         </form>
         </div>
