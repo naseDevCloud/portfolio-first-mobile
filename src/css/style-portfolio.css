@@ -25,7 +25,7 @@ body::-webkit-scrollbar{
 
 /*SECTION HOME PAGE*/
 .home__page{
-    background-image:url('../images/DSC04691.webp') ;
+    background-image:url('../images/DSC04691EDIT.webp') ;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -142,33 +142,29 @@ body::-webkit-scrollbar{
 
 /*Ventana modal*/
 
-dialog{
-    width: 70%;
-    height: 63.5vh;
-    margin: 0 auto;
-    overflow: hidden;
-    border: transparent;
-    background-color: transparent;
+.home__presentation dialog{
     border: none;
     outline: none;
-    position: fixed;
-    top: 18%;
 
-    transition: all 0.5s ease;
     
+    &&::backdrop{
+        background-color: #3d3d3dd2;
+    }
 }
-dialog[open]{
-    transform: scale(1.2);
+.image__zoom{
+    max-width:70%;
+    height: 80vh ;
+    margin: 0 auto;
+    align-items: center;
+    top: 10%;
+    overflow: hidden;
 }
-
-dialog::backdrop{
-    background-color: rgba(0, 0, 0, 0.74);
-}
-dialog img{
-    width:100%;
+.image__zoom img{
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
     height: 100%;
-    
-    object-fit:scale-down;
+
 }
 
 .home__presentation-img{
@@ -248,7 +244,7 @@ dialog img{
     .header__nav-item{
         opacity: 1;
         width: 100%;
-        height: 100%;
+        
         text-align: center;
         height: 100%;
         transform: none !important;
@@ -425,7 +421,7 @@ main{
 }
 
 .icon__select{
-
+    transform: scale(.8);
     transition: transform .2s ease-out;
 }
 
@@ -444,7 +440,11 @@ main{
 
 
 .skill__set-cell:hover .icon__select{
-    transform: translateX(-40px);
+    transform: translateX(-40px) scale(.8);
+    
+}
+.skill__set-cell:hover .icon__select:last-child{
+    transform: translateX(-100px);
 }
 
 .skill__set-cell:hover .content__learning-ul{

@@ -1,6 +1,6 @@
 <?php
 
-$db_path = __DIR__ . '/../database.db';
+$db_path = __DIR__ . '/../portfolio.db';
 try {
     $db = new PDO("sqlite:$db_path");
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -30,7 +30,7 @@ try {
     $stmt->bindParam(':mensaje', $mensaje);
     
     if ($stmt->execute()) {
-        header('Location: http://localhost/git/portfolio-first-mobile/main.html');
+        header('Location: http://localhost/git/portfolio-first-mobile/index.html');
         $stmt->pepare()->finalize();
     } else {
         throw new Exception("Error al ejecutar la consulta.");

@@ -1,0 +1,5 @@
+# No subir la base de datos ni archivos sensibles
+*.db
+*.sqlite
+.env
+.DS_Store
