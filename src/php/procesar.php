@@ -30,7 +30,7 @@ try {
     $stmt->bindParam(':mensaje', $mensaje);
     
     if ($stmt->execute()) {
-        header('Location: http://localhost/git/portfolio-first-mobile/index.html');
+        header('Location: http://3.140.240.195/');
         $stmt->pepare()->finalize();
     } else {
         throw new Exception("Error al ejecutar la consulta.");

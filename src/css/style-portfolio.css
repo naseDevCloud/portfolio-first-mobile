@@ -192,6 +192,22 @@ body::-webkit-scrollbar{
     object-fit:contain;
     cursor: pointer;
 }
+.main__nombre{
+    padding-right: 3.8px;
+    position: relative;
+    font-size: 1.5em;
+}
+.main__nombre::before{
+    content:'';
+    height: 90%;
+    width: 2.5px;
+    background-color: #fff;
+    border-radius: 4px;
+    position: absolute;
+    right: 0;
+    animation: titilar .7s infinite alternate;
+   
+}
 .home__presentation h4{
     color: #e7e7e7;
 }
@@ -293,6 +309,9 @@ body::-webkit-scrollbar{
     .animation__h1 h1{
         font-size: 2.0rem;
     }
+    .home__presentation .main__nombre{
+        font-size: 2em;
+    }
     .home__presentation h4{
         font-size: 1.3rem;
     }
@@ -324,22 +343,7 @@ main{
 }
 
 
-.main__nombre{
-    padding-right: 3.8px;
-    position: relative;
-}
-.main__nombre::before{
-    content:'';
-    height: 90%;
-    width: 2.5px;
-    background-color: #fff;
-    border-radius: 4px;
-    position: absolute;
-    right: 0;
-    animation: titilar .7s infinite alternate;
 
-    
-}
 
 .main__description{
     background-color: #272727c7;
@@ -437,8 +441,20 @@ main{
     transition: transform .4s ease-out;
 }
 
+/*CELDAS MAS PEQUEÑAS PARA PHONE*/
+.skill__set-cell.small-cell:hover .icon__select{
+    transform: scale(.7) translateX(-50px);
+}
 
+.skill__set-cell.small-cell:hover .content__learning-ul{
+    font-size: .8em;
+}
 
+.skill__set-cell.small-cell:hover .content__learning-ul.git{
+    font-size: .7em;
+    transform: translateY(10px);
+}
+/*FIN DE CELDAS PEQUEÑAS*/
 .skill__set-cell:hover .icon__select{
     transform: translateX(-40px) scale(.8);
     
@@ -535,14 +551,15 @@ main{
         transform: translateX(110px);
     }
 
-    .skill__set-cell:hover .icon__select{
+    .skill__set-cell:hover .icon__select, .skill__set-cell.small-cell:hover .icon__select{
     transform: translateX(-60px);
     }
-    .skill__set-cell:hover .content__learning-ul{
+    .skill__set-cell:hover .content__learning-ul, .skill__set-cell.small-cell:hover .content__learning-ul{
     transform: translateX(-15px);
     }
-    .skill__set-cell:hover .content__learning-ul:last-child{
+    .skill__set-cell.small-cell:hover .content__learning-ul, .skill__set-cell.small-cell:hover .content__learning-ul.git{
         transform: translateX(-10px);
+        font-size: 1em;
     }
 }
 
@@ -671,6 +688,9 @@ main{
     animation: aparecer both;
     animation-timeline: view();
     animation-range: cover 5% cover 30%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 .grid__mobile-item:first-child{
     border-radius: 45px 0px 0px  0px ;
@@ -698,7 +718,27 @@ main{
     transform: scale(1.05); 
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.589);
     z-index: 50;
-}   
+}
+
+/*IMAGES PROYECT PHONE*/
+.portfolio__mobile-grid .grid__mobile-item.premio-AI{
+   max-width: 100%;
+   height: 100%;
+   background-image: url(../images/proyectos/premio-AI-mobile.jpg);
+   background-size: contain;
+   
+}
+.portfolio__mobile-grid .grid__mobile-item.cantv{
+   max-width: 100%;
+   height: 100%;
+   background-color: lightgrey;
+   background-image: url(../images/proyectos/Cantv-mobile.jpg);
+   background-size:cover;
+   background-repeat: no-repeat;
+   background-position: top;
+   
+}
+
 
 /*QUERIES PORTFOLIO*/
 
@@ -807,6 +847,29 @@ main{
         margin-bottom: 1rem;
         font-size: 1.6rem;
     }
+
+/*IMAGES PROYECT PC*/
+
+.portfolio__pc .portfolio__mobile-grid .grid__mobile-item.premio-AI{
+    max-width: 100%;
+   height: 100%;
+   background-image: url(../images/proyectos/premio-AI-PC.jpg);
+   background-size: contain;
+   background-size:cover;
+   background-repeat: no-repeat;
+   background-position: top;
+}
+
+.portfolio__pc .portfolio__mobile-grid .grid__mobile-item.cantv{
+   max-width: 100%;
+   height: 100%;
+   background-color: lightgrey;
+   background-image: url(../images/proyectos/Cantv-PC.jpg);
+   background-size:cover;
+   background-repeat: no-repeat;
+   background-position: top;
+   
+}
 
 }
 
